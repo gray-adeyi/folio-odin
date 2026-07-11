@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Folio - Modern PDF Generation</title>
+  <style>
+    @page { size: 210mm 0; margin: 0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Helvetica, Arial, sans-serif; color: #333; font-size: 10pt; line-height: 1.5; }
+
+    /* Hero */
+    .hero { background: #0f172a; color: white; padding: 36px 44px 40px; }
+    .logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+    .logo-mark { width: 28px; height: 28px; background: #0d9488; color: #0f172a; font-weight: 800; font-size: 12pt; display: flex; align-items: center; justify-content: center; }
+    .logo-text { font-size: 13pt; font-weight: 700; letter-spacing: -0.3px; }
+    .hero h1 { font-size: 28pt; font-weight: 800; line-height: 1.15; margin-bottom: 10px; letter-spacing: -0.5px; }
+    .hero-sub { font-size: 11pt; color: #94a3b8; margin-bottom: 20px; max-width: 420px; line-height: 1.5; }
+    .cta-row { display: flex; gap: 12px; }
+    .cta-primary { background: #0d9488; color: #0f172a; padding: 8px 20px; font-weight: 700; font-size: 9pt; }
+    .cta-secondary { border: 1px solid #475569; color: white; padding: 8px 20px; font-size: 9pt; }
+
+    /* Stats */
+    .stats { display: flex; border-bottom: 1px solid #e5e7eb; }
+    .stat { flex: 1; text-align: center; padding: 18px 16px; border-right: 1px solid #e5e7eb; }
+    .stat:last-child { border-right: none; }
+    .stat-value { font-size: 22pt; font-weight: 800; color: #0f172a; }
+    .stat-label { font-size: 7.5pt; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.8px; margin-top: 2px; }
+
+    /* Features */
+    .features { padding: 28px 44px; }
+    .features-title { text-align: center; font-size: 18pt; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .features-sub { text-align: center; font-size: 9.5pt; color: #64748b; margin-bottom: 20px; }
+    .feature-grid { display: flex; gap: 16px; }
+    .feature-card { flex: 1; background: #f0fdf4; padding: 18px; }
+    .feature-icon { width: 30px; height: 30px; background: #0f172a; color: #0d9488; font-size: 13pt; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .feature-card h3 { font-size: 10pt; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .feature-card p { font-size: 8.5pt; color: #64748b; line-height: 1.5; }
+
+    /* Testimonial */
+    .testimonial { margin: 20px 44px; background: #f8fafc; padding: 24px; text-align: center; }
+    .testimonial-quote { font-size: 14pt; font-weight: 600; color: #0f172a; line-height: 1.45; margin-bottom: 12px; }
+    .testimonial-author { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .author-avatar { width: 32px; height: 32px; background: #0f172a; color: white; font-size: 9pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .author-name { font-size: 9pt; font-weight: 700; color: #0f172a; }
+    .author-role { font-size: 8pt; color: #94a3b8; }
+
+    /* Footer */
+    .footer { background: #0f172a; color: #475569; text-align: center; padding: 14px; font-size: 7.5pt; }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="logo-row">
+      <div class="logo-mark">F</div>
+      <div class="logo-text">Folio</div>
+    </div>
+    <h1>Generate PDFs from<br>code, not clicks.</h1>
+    <div class="hero-sub">Open source PDF engine for developers. Apache 2.0 licensed. Runs in Go, Java, Python, Node -- or in your browser via WebAssembly.</div>
+    <div class="cta-row">
+      <div class="cta-primary">Get started free</div>
+      <div class="cta-secondary">View on GitHub</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value">50K+</div>
+      <div class="stat-label">Downloads / month</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">12ms</div>
+      <div class="stat-label">Avg render time</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">6</div>
+      <div class="stat-label">Language SDKs</div>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="features-title">Built for developers</div>
+    <div class="features-sub">Everything you need to generate production PDFs from your application.</div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">&lt;/&gt;</div>
+        <h3>HTML to PDF</h3>
+        <p>Pass any HTML string and get a pixel-perfect PDF. Full CSS support including flexbox, tables, and @page rules.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">#</div>
+        <h3>Template Library</h3>
+        <p>Production-ready templates for invoices, reports, letters, and more. Copy the source -- you own the code.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">W</div>
+        <h3>Runs Anywhere</h3>
+        <p>Native Go library, or compile to WASM for browser use. No server required. Your data never leaves the client.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonial">
+    <div class="testimonial-quote">"Switching to Folio cut our PDF generation costs by $24,000/year. The API is cleaner and the output is pixel-perfect."</div>
+    <div class="testimonial-author">
+      <div class="author-avatar">MT</div>
+      <div>
+        <div class="author-name">Michael Torres</div>
+        <div class="author-role">VP Engineering, Apex Capital Partners</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Folio is open source under the Apache 2.0 license. No vendor lock-in. No usage fees. Ever.
+  </div>
+
+</body>
+</html>
