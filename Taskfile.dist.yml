@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+vars:
+  NOTICE: "NOTICE: If you updated the folio.h header file in ./includes,
+  with a new header file from the original folio project, you'll have to
+  rename some of the macros for their enum equivalent to be generated 
+  correctly.
+   FOLIO_H{1,2,3,4,5,6} -> FOLIO_HEADING_H{1,2,3,4,5,6}
+  FOLIO_PDFA_{2B,2U,2A,3B,1B,1A,3A,4,4F,4E} -> FOLIO_PDFA_PDFA_{LEVEL2B,LEVEL2U,LEVEL2A,LEVEL3B,LEVEL1B,LEVEL1A,LEVEL3A,LEVEL4,LEVEL4F,LEVEL4E}"
+
+tasks:
+  default:
+    desc: Generate odin bindings
+    cmds:
+      - echo "{{.NOTICE}}"
+      - obg bindgen.sjson # Replace obg with the name of your bindgen executable. See bindgen.sjson for additional notice
+    silent: true
