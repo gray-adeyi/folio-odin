@@ -1,0 +1,30 @@
+
+inputs = ["includes"]
+imports_file = "imports.inc"
+
+remove_function_prefix = "folio_"
+remove_type_prefix = "folio_"
+remove_macro_prefix = "FOLIO_"
+package_name = "folio"
+output_folder = "folio"
+procedures_at_end = true
+enumify_macros = {
+    "FOLIO_ALIGN_" = "Align",
+    "FOLIO_VALIGN_" = "Vertical_Align",
+    "FOLIO_HEADING_" = "Heading_Level",
+    "FOLIO_LIST_"= "List_Style",
+    "FOLIO_PDFA_" = "Pdf_A_Level",
+    "FOLIO_ENCRYPT_" = "Encryption_Algorithm",
+    "FOLIO_ECC_" = "Ecc_Level",
+    "FOLIO_FLEX_" = "Flex_Direction",
+    "FOLIO_JUSTIFY_" = "Justify_Content",
+    "FOLIO_CROSS_" = "Align_Items",
+    "FOLIO_FLEX_" = "Flex_Wrap",
+  }
+// NOTE: This included was added to resolve the issue with the bindgen unable
+// to resolve the `stddef.h` header file, bindgen emitted this error log
+// [ERROR] --- [2026-07-11 13:33:06] [translate_collect.odin:114:translate_collect()] includes/folio.h:46:10: error: 'stddef.h' file not found
+// You might need to update this path with the right path if you're using a clang version that is not v22
+clang_include_paths = [
+  "/usr/lib/clang/22/include"
+]
